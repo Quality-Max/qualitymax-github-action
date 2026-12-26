@@ -27,6 +27,8 @@ Run your QualityMax tests automatically on every push, PR, or schedule. Get inst
 
 Start with an existing [QualityMax Cloud](https://docs.qualitymax.io/qualitymax-cloud/) project. Run the test once against staging and check the result in **Runs → Test results**. Use that project’s name in the workflow below.
 
+If you are starting from a staging URL, [review a generated test](https://docs.qualitymax.io/discovery-generation/) first. For a self-contained example that runs directly on GitHub’s worker, try the [checkout smoke check](https://github.com/Quality-Max/qualitymax/tree/main/examples/checkout). That example needs no QualityMax account and produces no hosted execution ID.
+
 ```yaml
 name: E2E Tests
 on: [push, pull_request]
