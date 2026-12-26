@@ -25,7 +25,7 @@ Run your QualityMax tests automatically on every push, PR, or schedule. Get inst
 
 ## Quick Start
 
-The simplest way to get started — just provide your project name:
+Start with an existing [QualityMax Cloud](https://docs.qualitymax.io/qualitymax-cloud/) project. Run the test once against staging and check the result in **Runs → Test results**. Use that project’s name in the workflow below.
 
 ```yaml
 name: E2E Tests
