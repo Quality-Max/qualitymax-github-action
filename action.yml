@@ -1,5 +1,5 @@
 name: 'QualityMax Test Runner'
-description: 'Run AI-powered E2E tests in your CI/CD pipeline. Zero configuration, instant results.'
+description: 'Run existing QualityMax Cloud tests in GitHub Actions and report results on pull requests.'
 author: 'QualityMax'
 
 branding:
