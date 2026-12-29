@@ -86,6 +86,9 @@ describe('Types', () => {
         timeoutMinutes: 30,
         failOnTestFailure: true,
         postPrComment: true,
+        mode: 'run',
+        autoDiscover: true,
+        maxSeedTests: 3,
       };
 
       expect(inputs.apiKey).toMatch(/^qm_/);
@@ -104,6 +107,9 @@ describe('Types', () => {
         timeoutMinutes: 30,
         failOnTestFailure: true,
         postPrComment: true,
+        mode: 'run',
+        autoDiscover: true,
+        maxSeedTests: 3,
       };
 
       expect(inputs.projectId).toBe('');
@@ -121,6 +127,9 @@ describe('Types', () => {
         timeoutMinutes: 30,
         failOnTestFailure: true,
         postPrComment: true,
+        mode: 'run',
+        autoDiscover: true,
+        maxSeedTests: 3,
       };
 
       expect(inputs.projectId).toBe('');

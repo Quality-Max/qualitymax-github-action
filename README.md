@@ -29,12 +29,25 @@ Start with an existing [QualityMax Cloud](https://docs.qualitymax.io/qualitymax-
 
 If you are starting from a staging URL, [review a generated test](https://docs.qualitymax.io/discovery-generation/) first. For a self-contained example that runs directly on GitHub’s worker, try the [checkout smoke check](https://github.com/Quality-Max/qualitymax/tree/main/examples/checkout). That example needs no QualityMax account and produces no hosted execution ID.
 
+Save the API key as an Actions repository secret named `QUALITYMAX_API_KEY`.
+Replace `My Web App` with the project name and save the workflow under
+`.github/workflows/`. The examples skip pull requests from forks because
+GitHub withholds repository secrets. Dependabot runs also have separate
+secret handling. Keep the key out of workflow files and untrusted code.
+
+For a first run, compare the job with the corresponding result in QualityMax.
+A failing test should identify a failed step. An authentication error means
+the integration needs attention before you can evaluate the application.
+See [pull request setup](https://docs.qualitymax.io/guides/playwright-pull-requests/)
+and [scheduled regression](https://docs.qualitymax.io/guides/scheduled-regression/).
+
 ```yaml
 name: E2E Tests
 on: [push, pull_request]
 
 jobs:
   test:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
@@ -93,7 +106,7 @@ If your GitHub repository is linked to a QualityMax project, omit both — the a
 
 ## Features
 
-- **Zero Configuration** — Just add your API key and project reference
+- **Project selection** — Supply a QualityMax API key and select an existing project.
 - **AI-Powered** — Tests are generated and maintained by AI
 - **PR Comments** — Automatic test result summaries on pull requests
 - **Fast Feedback** — Results in minutes, not hours
@@ -160,7 +173,7 @@ env:
 
 ## Examples
 
-### Smoke Tests on Every PR
+### Smoke tests on same-repository pull requests
 
 ```yaml
 name: Smoke Tests
@@ -168,6 +181,7 @@ on: pull_request
 
 jobs:
   smoke:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
